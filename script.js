@@ -3,14 +3,13 @@ document.getElementById("search-btn").addEventListener("click", () => {
     
     let result = document.getElementById("weather-result");
     let apiKey = "1ebb813fd201d8739466fb724d52af94"; 
-    let url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
 
     if (!city) {
         result.innerHTML = "<p>Please enter a city name</p>";
         return;
     }
 
-   fetch(url)
+   fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
         .then(response =>response.json())
         .then(data => {
             if (data.cod === 200) {
@@ -22,17 +21,10 @@ document.getElementById("search-btn").addEventListener("click", () => {
 
             } else {
                  document.getElementById("cityname").textContent = "City not found";
-                document.getElementById("temperature").textContent = "";
-                document.getElementById("condition").textContent = "";
-                document.getElementById("humidity").textContent = "";
-                document.getElementById("wind-speed").textContent ="";
-
             }
         })
         .catch(error => {
             console.error("Error fetching weather:", error);
              document.getElementById("cityname").textContent ="Something went wrong";
-            document.getElementById("temperature").textContent = "";
-            document.getElementById("condition").textContent = "";
         });
 });
